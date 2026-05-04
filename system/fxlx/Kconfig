@@ -1,0 +1,34 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config SYSTEM_FXLX
+	tristate "Sentai-RT1176 FileX/LevelX control tool"
+	default n
+	---help---
+		NSH builtin that drives the Eclipse FileX/LevelX volume on
+		the on-board NAND.  Mount/unmount, format and round-trip-test
+		the user partition without auto-mounting at boot.
+
+		Subcommands:
+		  fxlx test       - LevelX format + sector R/W round-trip
+		  fxlx mount      - open the FX volume (format if missing)
+		  fxlx umount     - close the FX volume
+		  fxlx state      - report current FX state
+
+if SYSTEM_FXLX
+
+config SYSTEM_FXLX_PROGNAME
+	string "fxlx program name"
+	default "fxlx"
+
+config SYSTEM_FXLX_PRIORITY
+	int "fxlx task priority"
+	default 100
+
+config SYSTEM_FXLX_STACKSIZE
+	int "fxlx stack size"
+	default 4096
+
+endif

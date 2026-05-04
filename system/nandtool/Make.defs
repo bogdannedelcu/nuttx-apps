@@ -1,0 +1,9 @@
+############################################################################
+# apps/system/nandtool/Make.defs
+#
+# SPDX-License-Identifier: Apache-2.0
+############################################################################
+
+ifneq ($(CONFIG_SYSTEM_NANDTOOL),)
+CONFIGURED_APPS += $(APPDIR)/system/nandtool
+endif

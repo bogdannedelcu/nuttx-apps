@@ -1,0 +1,9 @@
+############################################################################
+# apps/system/fxlx/Make.defs
+#
+# SPDX-License-Identifier: Apache-2.0
+############################################################################
+
+ifneq ($(CONFIG_SYSTEM_FXLX),)
+CONFIGURED_APPS += $(APPDIR)/system/fxlx
+endif

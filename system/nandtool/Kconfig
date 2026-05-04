@@ -1,0 +1,37 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config SYSTEM_NANDTOOL
+	tristate "Sentai-RT1176 NAND raw-page tool"
+	default n
+	---help---
+		Enable the `nandtool` NSH command. Exposes the Sentai-specific
+		raw-page ioctls (SENTAINANDIOC_*) so the chip can be exercised
+		end-to-end without needing a filesystem layer on top.
+
+		Subcommands:
+		  nandtool id                       - read JEDEC ID
+		  nandtool read <page> [<size>]     - read page (default 2112 B)
+		  nandtool prog <page> <byte>       - program page filled with byte
+		  nandtool erase <block>            - erase block (absolute idx)
+		  nandtool oob  <page>              - dump the 64 B OOB area
+		  nandtool rt <page>                - chip-level round-trip test
+		                                      (erase + 2112B prog + read)
+
+if SYSTEM_NANDTOOL
+
+config SYSTEM_NANDTOOL_PROGNAME
+	string "nandtool program name"
+	default "nandtool"
+
+config SYSTEM_NANDTOOL_PRIORITY
+	int "nandtool task priority"
+	default 100
+
+config SYSTEM_NANDTOOL_STACKSIZE
+	int "nandtool stack size"
+	default DEFAULT_TASK_STACKSIZE
+
+endif
